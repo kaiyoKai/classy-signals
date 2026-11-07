@@ -29,9 +29,7 @@ it("get/accessor methods should be converted to computed signals", () => {
     constructor(firstName: string, lastName: string, age: number) {
       this.firstName = firstName;
       this.lastName = lastName;
-      makeAutoObservable(this, {
-        exclude: ["nameLookUps"],
-      } satisfies AutoObservableOptions);
+      makeAutoObservable(this, {});
     }
 
     get fullName() {

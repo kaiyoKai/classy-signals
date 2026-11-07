@@ -1,10 +1,14 @@
-export interface AutoObservableOptions {
-  exclude?: string[];
-}
+export type ObservableModifier = false; // Not implemented yet | "observable" | "shallow" | "ref";
 
+export interface AutoObservableOptions<T> {
+  deep?: boolean;
+  overrides?: {
+    [K in keyof T]?: ObservableModifier;
+  };
+}
 export type MakeAutoObservable = <T extends object>(
   target: T,
-  options?: AutoObservableOptions,
+  options?: AutoObservableOptions<T>,
 ) => T;
 
 export interface IClassyArray<T> extends Iterable<T> {
@@ -43,5 +47,6 @@ export interface IClassySet<T> extends Iterable<T> {
   [Symbol.iterator](): IterableIterator<T>;
 }
 
+/** Contract for classy effect runner */
 export type EffectRunner = (fn: () => void | (() => void)) => () => void;
 export type BatchRunner = (fn: () => void | (() => void)) => () => void;
