@@ -1,8 +1,9 @@
+// oxlint-disable no-unused-expressions
 import { Signal } from "signal-polyfill";
 
 import { describe, it, expect, expectTypeOf } from "vite-plus/test";
 import { makeAutoObservable } from "../src/observable.js";
-import { AutoObservableOptions } from "../src/types.js";
+
 it("should properly convert all the fields into signals", () => {
   class StoreTest {
     numField: number = 5;

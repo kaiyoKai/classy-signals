@@ -1,56 +1,84 @@
 import { Signal } from "signal-polyfill";
 
-import type { AutoObservableOptions, MakeAutoObservable } from "./types.js";
-
-const SCHEMA = Symbol("classy_schema");
-const INSTANCE_SIGNALS = Symbol("classy_instance_signals");
-
-type PropertyKind = "state" | "computed" | "action";
-
-interface PropertyMeta {
-  kind: PropertyKind;
-  descriptor?: PropertyDescriptor;
-}
-
-interface StoreSchema {
-  props: Record<string, PropertyMeta>;
-}
-
-type ConstructorWithSchema = (new (...args: any[]) => object) & {
-  [SCHEMA]?: StoreSchema;
-};
-
 type SignalMap = Map<string, Signal.State<any> | Signal.Computed<any>>;
+type PropertyKind = "state" | "computed" | "action"; //| "effect" ?;
 
-export const makeAutoObservable: MakeAutoObservable = <T extends object>(
+export function makeAutoObservable<T extends object>(
   target: T,
-  options?: AutoObservableOptions<T>
-): T => {
-  const constructor = target.constructor as ConstructorWithSchema;
-  const schema = getOrCreateSchema(constructor, target);
-  const instanceSignals = getOrCreateInstanceSignals(target);
-
-  for (const [field, meta] of Object.entries(schema.props) as [keyof T, any]) {
-
-    //if (options?.overrides?.[field] === false) continue;
-
-    if (instanceSignals.has(field as any)) continue;
-
-    applyPropertyTransformation(target, field as any, meta, instanceSignals);
-  }
-
+  overrides?: { [K in keyof T]?: boolean },
+  //options?,
+): T {
+  applyPropertyTransformation(target, overrides);
   return target;
-};
-
-const getOrCreateSchema(constructor, target)=>{
-
 }
 
-const getOrCreateInstanceSignals(target)=>{
+function applyPropertyTransformation<T extends object>(
+  target: T,
+  overrides?: { [K in keyof T]?: boolean },
+) {
+  const propDescriptors = Object.getOwnPropertyDescriptors(target);
+  console.log("--------------------------");
+  console.log("-------Propsbefore---------------");
+  console.log("--------------------------");
+  console.log(propDescriptors);
+  console.log("--------------------------");
+  console.log("--------------------------");
+  console.log("--------------------------");
 
-}
+  for (const [key, desc] of Object.entries(propDescriptors)) {
+    if (overrides?.[key as keyof T] === false) continue;
+    if (typeof desc.value !== "function" && desc.value !== undefined) {
+      const signal = new Signal.State(desc.value);
+      Object.defineProperty(target, key, {
+        get() {
+          return signal.get();
+        },
+        set(v) {
+          signal.set(v);
+        },
+        enumerable: true,
+        configurable: true,
+      });
+    }
+    console.log("--------------------------");
+    console.log("--------------------------");
+    console.log("--------------------------");
+    // Getter/Computed
 
+    const protype = Object.getPrototypeOf(target);
+    const protypePropDescriports = Object.getOwnPropertyDescriptors(protype);
 
-const applyPropertyTransformation(target,field,meta,instanceSignals)=>{
+    console.log("--------------------------");
+    console.log("-------PrototypeProps---------------");
+    console.log("--------------------------");
+    console.log(protypePropDescriports);
+    console.log("--------------------------");
+    console.log("--------------------------");
+    console.log("--------------------------");
 
+    for (const [key, desc] of Object.entries(protypePropDescriports)) {
+      if (typeof desc.get === "function") {
+        console.log("------");
+        console.log(desc.value);
+        console.log("------");
+        const computed = new Signal.Computed(desc.get);
+        Object.defineProperty(target, key, {
+          get() {
+            return computed.get();
+          },
+          enumerable: true,
+          configurable: true,
+        });
+        desc.get.bind(target);
+      }
+    }
+
+    console.log("--------------------------");
+    console.log("-------PropsAfter---------------");
+    console.log("--------------------------");
+    const propsAfter = Object.getOwnPropertyDescriptors(target);
+    console.log(propsAfter);
+
+    return target;
+  }
 }

@@ -9,8 +9,8 @@ A german computer-science students attempt at a utility library for the Signal P
 
 ## ⛷️ Inspirations ⛷️:
 
-* MobX's observable/reactive store model
-* @Signal-Utils subtle utilities
+- MobX's observable/reactive store model
+- @Signal-Utils subtle utilities
 
 ## Key priorities of the library:
 
@@ -25,10 +25,10 @@ A german computer-science students attempt at a utility library for the Signal P
 Unlike Proxies that trap every single property access at runtime, `classy-signals` collections (`ClassyArray`, `ClassyTypedArray`, etc.) are decoupled from the
 signal graph by default:
 
-* **`reactive = false` (Default):** Collections behave like fast native data structures with zero signal overhead during setup, bulk imports, or isolated algorithms.
-* **Opt-In Reactivity:** Can be enabled directly via constructor `{ reactive: true }` or dynamically via `.setReactive(true)`.
-* **Automatic Store Promotion:** When passed into a class managed by `makeAutoObservable(this)`, the engine inspects the fields and automatically switches any attached Classy collection to `reactive = true`.
-* **Versioned Tracking:** Mutations just increment an internal `#version` signal (`Signal.State`), ensuring dependency notification without proxy overhead.
+- **`reactive = false` (Default):** Collections behave like fast native data structures with zero signal overhead during setup, bulk imports, or isolated algorithms.
+- **Opt-In Reactivity:** Can be enabled directly via constructor `{ reactive: true }` or dynamically via `.setReactive(true)`.
+- **Automatic Store Promotion:** When passed into a class managed by `makeAutoObservable(this)`, the engine inspects the fields and automatically switches any attached Classy collection to `reactive = true`.
+- **Versioned Tracking:** Mutations just increment an internal `#version` signal (`Signal.State`), ensuring dependency notification without proxy overhead.
 
 ---
 
@@ -74,9 +74,7 @@ export class BitmaskViewer extends SignalWatcher(LitElement) {
       <div>
         <h3>Bitmask Status: ${store.hasActiveFlag ? "🔴 ACTIVE" : "🟢 IDLE"}</h3>
 
-        <button @click=${() => store.toggleFlag(0, 0b10000000)}>
-          Toggle Bit 7 (0b10000000)
-        </button>
+        <button @click=${() => store.toggleFlag(0, 0b10000000)}>Toggle Bit 7 (0b10000000)</button>
       </div>
     `;
   }
@@ -87,15 +85,15 @@ export class BitmaskViewer extends SignalWatcher(LitElement) {
 
 ## Planned Features:
 
-* **Reactive Primitives & Utilities:** `effect()`, `batch()` and maybe asynchronous variations.
-* **Class Store Engine:** `makeAutoObservable()` (MobX feeling without proxy magic)
-* **Classy Collections:**
-  * `ClassyArray`
-  * `ClassyMap`
-  * `ClassySet`
-  * `ClassyTypedArray<Uint8Array | ...>`
+- **Reactive Primitives & Utilities:** `effect()`, `batch()` and maybe asynchronous variations.
+- **Class Store Engine:** `makeAutoObservable()` (MobX feeling without proxy magic)
+- **Classy Collections:**
+  - `ClassyArray`
+  - `ClassyMap`
+  - `ClassySet`
+  - `ClassyTypedArray<Uint8Array | ...>`
 
-* Utilty methods for Classy Collections , Making them feel a lot more "worth it" to use.
+- Utilty methods for Classy Collections , Making them feel a lot more "worth it" to use.
 
 ---
 
@@ -116,7 +114,6 @@ pnpm install
 pnpm test
 pnpm build
 ```
-
 
 ⛷️ Is my Favorite Emoji of all time
 

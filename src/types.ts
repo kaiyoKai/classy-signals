@@ -1,16 +1,5 @@
 export type ObservableModifier = false; // Not implemented yet | "observable" | "shallow" | "ref";
 
-export interface AutoObservableOptions<T> {
-  deep?: boolean;
-  overrides?: {
-    [K in keyof T]?: ObservableModifier;
-  };
-}
-export type MakeAutoObservable = <T extends object>(
-  target: T,
-  options?: AutoObservableOptions<T>,
-) => T;
-
 export interface IClassyArray<T> extends Iterable<T> {
   readonly length: number;
   readonly items: readonly T[];

@@ -2,6 +2,16 @@
   "name": "classy-signals",
   "version": "0.1.0",
   "description": "Lightweight, OOP & class-based reactive state with TC39 Signals without proxy overhead",
+  "keywords": [
+    "mobx",
+    "oop",
+    "reactive",
+    "signals",
+    "state",
+    "tc39"
+  ],
+  "license": "MIT",
+  "author": "Kai",
   "type": "module",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
@@ -10,21 +20,11 @@
     "test": "vp test run",
     "prepare": "vp config"
   },
-  "keywords": [
-    "signals",
-    "tc39",
-    "reactive",
-    "mobx",
-    "oop",
-    "state"
-  ],
-  "author": "Kai",
-  "license": "MIT",
   "dependencies": {
-    "signal-polyfill": "^0.2.2"
+    "signal-polyfill": "^0.2.3"
   },
   "devDependencies": {
-    "typescript": "^5.7.0",
+    "typescript": "^5.9.3",
     "vite-plus": "catalog:"
   },
   "devEngines": {
