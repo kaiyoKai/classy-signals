@@ -9,9 +9,9 @@ import type { BatchRunner } from "./types.js";
  * 3. Bei Änderungen über queueMicrotask aufwachen und ausführen.
  * 4. Cleanup-Funktion zurückgeben (watcher.unwatch).
  */
-export const effect: EffectRunner = (fn) => {
+function effect(fn: Function) {
   throw new Error("TODO: Implementiere effect");
-};
+}
 /**
  *
  * TODO:
@@ -21,6 +21,6 @@ export const effect: EffectRunner = (fn) => {
  * 4. Gesammelte Updates sofort hoffenlich synchor ausführen
  */
 
-export const batch = (fn) => {
+function batch(fn: Function) {
   throw new Error("TODO: Implementiere batching");
-};
+}

@@ -40,45 +40,44 @@ function applyPropertyTransformation<T extends object>(
         configurable: true,
       });
     }
-    console.log("--------------------------");
-    console.log("--------------------------");
-    console.log("--------------------------");
-    // Getter/Computed
-
-    const protype = Object.getPrototypeOf(target);
-    const protypePropDescriports = Object.getOwnPropertyDescriptors(protype);
-
-    console.log("--------------------------");
-    console.log("-------PrototypeProps---------------");
-    console.log("--------------------------");
-    console.log(protypePropDescriports);
-    console.log("--------------------------");
-    console.log("--------------------------");
-    console.log("--------------------------");
-
-    for (const [key, desc] of Object.entries(protypePropDescriports)) {
-      if (typeof desc.get === "function") {
-        console.log("------");
-        console.log(desc.value);
-        console.log("------");
-        const computed = new Signal.Computed(desc.get);
-        Object.defineProperty(target, key, {
-          get() {
-            return computed.get();
-          },
-          enumerable: true,
-          configurable: true,
-        });
-        desc.get.bind(target);
-      }
-    }
-
-    console.log("--------------------------");
-    console.log("-------PropsAfter---------------");
-    console.log("--------------------------");
-    const propsAfter = Object.getOwnPropertyDescriptors(target);
-    console.log(propsAfter);
-
-    return target;
   }
+  console.log("--------------------------");
+  console.log("--------------------------");
+  console.log("--------------------------");
+  // Getter/Computed
+
+  const protype = Object.getPrototypeOf(target);
+  const protypePropDescriports = Object.getOwnPropertyDescriptors(protype);
+
+  console.log("--------------------------");
+  console.log("-------PrototypeProps---------------");
+  console.log("--------------------------");
+  console.log(protypePropDescriports);
+  console.log("--------------------------");
+  console.log("--------------------------");
+  console.log("--------------------------");
+
+  for (const [key, desc] of Object.entries(protypePropDescriports)) {
+    if (typeof desc.get === "function") {
+      console.log("------");
+      console.log(desc.value);
+      console.log("------");
+      const computed = new Signal.Computed(desc.get.bind(target));
+      Object.defineProperty(target, key, {
+        get() {
+          return computed.get();
+        },
+        enumerable: true,
+        configurable: true,
+      });
+    }
+  }
+
+  console.log("--------------------------");
+  console.log("-------PropsAfter---------------");
+  console.log("--------------------------");
+  const propsAfter = Object.getOwnPropertyDescriptors(target);
+  console.log(propsAfter);
+
+  return target;
 }

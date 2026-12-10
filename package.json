@@ -16,7 +16,7 @@
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "scripts": {
-    "build": "tsc",
+    "build": "tsc -p tsconfig.build.json",
     "test": "vp test run",
     "prepare": "vp config"
   },
@@ -24,7 +24,7 @@
     "signal-polyfill": "^0.2.3"
   },
   "devDependencies": {
-    "typescript": "^5.9.3",
+    "typescript": "^7.0.2",
     "vite-plus": "catalog:"
   },
   "devEngines": {
